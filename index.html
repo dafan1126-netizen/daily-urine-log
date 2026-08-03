@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ko">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>오늘의 배뇨 기록</title>
+  <title>今日排尿记录</title>
   <style>
     :root { --ink:#1d2d2c; --muted:#6d7b78; --paper:#fbfcfa; --line:#dde5e1; --sun:#dc8b42; --moon:#626faf; --mint:#e6f2ec; --mint-ink:#246b56; --brand:#19574d; --soft:#f1f5f2; }
     * { box-sizing:border-box; }
-    body { margin:0; background:#edf2ef; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif; }
+    body { margin:0; background:#edf2ef; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif; }
     button,input { font:inherit; }
     button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #8cb8aa66; outline-offset:2px; }
     main { max-width:520px; min-height:100vh; margin:auto; padding:34px 22px 118px; background:var(--paper); box-shadow:0 0 40px #284b3f0d; }
@@ -39,7 +39,6 @@
     .empty-note,.stat-empty { margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.55; }
     .last-intake { display:flex; width:100%; align-items:center; justify-content:space-between; gap:14px; min-height:64px; margin-top:28px; padding:12px 15px; border:1px solid #e3dced; border-radius:8px; background:#f8f5fa; color:var(--ink); text-align:left; cursor:pointer; }.last-intake span,.last-intake b { display:block; }.last-intake span { font-size:14px; font-weight:800; }.last-intake b { margin-top:4px; color:var(--muted); font-size:12px; font-weight:400; }.last-intake i { color:#7e638e; font-size:23px; font-style:normal; }
     .stats { margin-top:0; }.stats-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }.stats-header h1 { margin-top:4px; }.range-tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:4px; margin-top:22px; padding:4px; border:1px solid var(--line); border-radius:8px; background:#eef2ef; }.range-tabs button { min-height:40px; border:0; border-radius:6px; background:transparent; color:var(--muted); font-size:13px; font-weight:800; cursor:pointer; }.range-tabs button.active { background:#fff; color:var(--brand); box-shadow:0 2px 8px #29483d12; }
-    .demo-tools { margin-top:13px; }.demo-button { width:100%; min-height:40px; border:1px dashed #aebbb6; border-radius:8px; background:#fff; color:#526660; font-size:12px; font-weight:800; cursor:pointer; }.demo-button.active { border-style:solid; border-color:#e0b16b; background:#fff8eb; color:#956018; }.demo-note { margin:7px 2px 0; color:var(--muted); font-size:10px; line-height:1.5; }
     .count-chart-section { margin-top:28px; padding-top:2px; }.count-chart-section + .count-chart-section { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }.count-chart-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }.count-chart-head h2 { margin:0; }.count-chart-head span { color:var(--muted); font-size:10px; }.count-chart-scroll { overflow-x:auto; margin-top:12px; padding:0 1px 6px; scrollbar-width:thin; }.count-chart { display:flex; min-width:100%; align-items:end; gap:5px; height:145px; border-bottom:1px solid #cad5d0; }.count-chart.long { min-width:1020px; }.count-column { display:grid; flex:1 0 29px; grid-template-rows:117px 20px; align-items:end; text-align:center; }.count-bar-area { position:relative; width:100%; height:117px; }.count-bar-area strong { position:absolute; right:0; bottom:calc(var(--bar-height) + 4px); left:0; color:var(--ink); font-size:11px; }.count-bar-track { position:absolute; bottom:0; left:50%; overflow:hidden; width:18px; height:var(--bar-height); border-radius:3px 3px 0 0; transform:translateX(-50%); }.count-bar-track i { display:block; width:100%; height:100%; }.count-bar-day { background:var(--sun); }.count-bar-night { background:var(--moon); }.count-column > span { padding-top:5px; color:var(--muted); font-size:9px; white-space:nowrap; }
     .stats-help { margin:26px 0 10px; color:var(--muted); font-size:11px; }.day-cards { display:grid; gap:10px; }.day-card { overflow:hidden; border:1px solid var(--line); border-radius:8px; background:#fff; box-shadow:0 4px 14px #26483d0a; }.day-summary { display:block; width:100%; padding:17px; border:0; background:#fff; color:var(--ink); text-align:left; cursor:pointer; }.day-summary-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }.day-summary-top strong { font-size:16px; }.day-summary-top i { color:#899792; font-size:22px; font-style:normal; transition:transform .18s; }.day-card.open .day-summary-top i { transform:rotate(180deg); }.day-counts { display:flex; gap:15px; margin-top:9px; font-size:13px; font-weight:800; }.day-counts span:first-child { color:#a56523; }.day-counts span:last-child { color:#57639d; }
     .day-metrics { margin-top:15px; padding-top:13px; border-top:1px solid var(--line); }.day-metric span,.day-metric b { display:block; }.day-metric span { color:var(--muted); font-size:11px; }.day-metric b { margin-top:4px; font-size:13px; line-height:1.35; }.day-meta { display:grid; gap:9px; margin-top:13px; }.day-meta-row { display:grid; grid-template-columns:84px 1fr; align-items:center; gap:8px; }.day-meta-label { color:var(--muted); font-size:11px; }.day-tags { display:flex; flex-wrap:wrap; gap:6px; }.day-tags span { padding:5px 7px; border-radius:6px; background:#f1f6f3; color:#4b6658; font-size:11px; }.day-intake { color:#705889; font-size:13px; }
@@ -169,7 +168,7 @@
     .last-intake .feature-copy span { color:var(--ink); font-size:15px; }
     .last-intake .feature-copy b { font-size:13px; }
     .last-intake .feature-arrow { min-width:82px; margin-right:92px; padding:11px 12px; border:1px solid #73c9c2; border-radius:20px; color:var(--brand); font-size:0; text-align:center; }
-    .last-intake .feature-arrow::after { font-size:13px; font-weight:800; content:"기록하기"; }
+    .last-intake .feature-arrow::after { font-size:13px; font-weight:800; content:"记录"; }
     .record-page > .section[aria-labelledby="historyHeading"] { margin-top:28px; padding:0; border:0; background:transparent; }
     .history-heading-left { display:flex; align-items:center; gap:10px; }
     .filter-badge { padding:6px 10px; border-radius:16px; background:#eaf5f6; color:#526c7d; font-size:11px; }
@@ -292,7 +291,6 @@
     .tabs button.active { background:#f0efff; color:var(--brand); box-shadow:none; }
     .range-tabs { background:#efeffb; }
     .range-tabs button.active { color:var(--brand); }
-    .demo-button.active { border-color:#9c91ee; background:#f3f1ff; color:var(--brand); }
     .day-card.open .day-summary { background:#f4f2ff; }
     @media (max-width:420px) {
       .record-page > header { min-height:205px; }
@@ -350,75 +348,94 @@
     .dashboard-grid .record.charging .record-art::before { background:#fff; }
     @keyframes energyFill { from { transform:scaleY(0); } to { transform:scaleY(1); } }
     .factor-row .sequence-badge { background:#fff1e9; color:#d8694d; font-size:14px; }
+    .data-management { margin-top:26px; padding:18px 16px; border:1px solid var(--line); border-radius:8px; background:#fff; box-shadow:0 8px 22px #32336f0e; }
+    .data-management h2 { margin:0 0 5px; font-size:17px; }
+    .data-management > p { margin:0; color:var(--muted); font-size:11px; line-height:1.55; }
+    .data-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; }
+    .data-actions button { display:flex; min-height:44px; align-items:center; justify-content:center; gap:7px; border:1px solid #dcdff2; border-radius:7px; background:#f7f6ff; color:var(--brand); font-size:13px; font-weight:800; cursor:pointer; }
+    .data-actions button span { font-size:18px; line-height:1; }
+    .data-actions .danger { grid-column:1 / -1; border-color:#ffd7df; background:#fff3f6; color:#e23e63; }
+    .data-status { min-height:17px; margin-top:9px !important; color:var(--brand) !important; font-weight:700; }
+    .data-status.error { color:#e23e63 !important; }
   </style>
 </head>
 <body>
   <main>
-    <nav class="tabs" aria-label="화면 전환"><button class="active" id="recordTab"><span class="tab-icon" aria-hidden="true">＋</span>기록</button><button id="statsTab"><span class="tab-icon" aria-hidden="true">▥</span>통계</button></nav>
+    <nav class="tabs" aria-label="页面切换"><button class="active" id="recordTab"><span class="tab-icon" aria-hidden="true">＋</span>记录</button><button id="statsTab"><span class="tab-icon" aria-hidden="true">▥</span>统计</button></nav>
     <div class="record-page" id="recordPage">
     <header>
       <span class="header-art" aria-hidden="true"></span>
-      <h1>오늘, <span class="accent">몸</span>은 어때요?</h1>
+      <h1>今天，<span class="accent">身体</span>感觉怎么样？</h1>
       <div class="period-row"><span class="period-icon" aria-hidden="true">▣</span><p class="period" id="period"></p><span class="period-info" aria-hidden="true">i</span></div>
     </header>
 
-    <button class="previous-night" id="previousNightBtn"><span class="feature-copy"><strong>전날 야간뇨</strong><small>숫자로 기록하기</small></span><span class="night-moon" aria-hidden="true">☾</span><span class="night-action">기록하기</span></button>
+    <button class="previous-night" id="previousNightBtn"><span class="feature-copy"><strong>昨夜夜尿</strong><small>按次数记录</small></span><span class="night-moon" aria-hidden="true">☾</span><span class="night-action">记录</span></button>
 
     <div class="dashboard-grid">
       <section class="last" id="last" aria-live="polite"></section>
-      <div class="total-count"><span class="status-icon" aria-hidden="true"><i class="drop-mark"></i></span><span class="count-label">오늘 배뇨</span><strong id="totalCount">0회</strong><small>오늘 배뇨 기록 수</small></div>
-      <section class="actions" aria-label="배뇨 기록 추가">
-        <button class="record day" id="simpleBtn"><span class="record-art" aria-hidden="true"></span><span class="record-label" id="simpleLabel">길게 눌러 배뇨 기록</span><small class="record-help">길게 누르면 1회가 기록됩니다</small></button>
+      <div class="total-count"><span class="status-icon" aria-hidden="true"><i class="drop-mark"></i></span><span class="count-label">今日排尿</span><strong id="totalCount">0次</strong><small>今日排尿次数</small></div>
+      <section class="actions" aria-label="添加排尿记录">
+        <button class="record day" id="simpleBtn"><span class="record-art" aria-hidden="true"></span><span class="record-label" id="simpleLabel">长按记录排尿</span><small class="record-help">长按即可记录1次</small></button>
       </section>
     </div>
 
     <div class="lower-panel">
     <section class="section" aria-labelledby="factorHeading">
-      <div class="section-title"><h2 id="factorHeading">영향 요인</h2><span aria-label="누르면 현재 시각으로 기록돼요">i</span></div>
+      <div class="section-title"><h2 id="factorHeading">影响因素</h2><span aria-label="点击后按当前时间记录">i</span></div>
       <form class="keyword-form" id="keywordForm">
-        <input id="keywordInput" maxlength="40" placeholder="예: 망고 스무디 한 잔" aria-label="새 영향 요인">
-        <button type="submit" id="addKeyword">추가</button>
+        <input id="keywordInput" maxlength="40" placeholder="例如：一杯芒果冰沙" aria-label="新的影响因素">
+        <button type="submit" id="addKeyword">添加</button>
       </form>
       <div class="keyword-list" id="keywordList"></div>
-      <p class="empty-note" id="keywordEmpty">마신 것, 먹은 것, 약처럼 확인하고 싶은 요인을 추가해 보세요.</p>
+      <p class="empty-note" id="keywordEmpty">添加想要观察的饮品、食物或药物等因素。</p>
     </section>
 
     </div>
 
     <section class="section" aria-labelledby="historyHeading">
-      <div class="section-title"><div class="history-heading-left"><h2 id="historyHeading">기록</h2><span class="filter-badge">오늘 기록만 표시</span></div><span id="recordCount">0개</span></div>
+      <div class="section-title"><div class="history-heading-left"><h2 id="historyHeading">记录</h2><span class="filter-badge">仅显示今日记录</span></div><span id="recordCount">0条</span></div>
       <ul id="history"></ul>
-      <div class="empty" id="historyEmpty">기록이 여기에 쌓여요.</div>
+      <div class="empty" id="historyEmpty">记录会显示在这里。</div>
     </section>
     </div>
 
     <section class="section stats stats-page" id="statsPage" aria-labelledby="statsHeading">
-      <header class="stats-header"><div><h1 id="statsHeading">통계</h1><p class="period" id="statsPeriod"></p></div></header>
-      <div class="range-tabs" id="rangeTabs" aria-label="통계 기간"><button class="active" data-range="7">최근 7일</button><button data-range="30">최근 30일</button></div>
-      <div class="demo-tools"><button class="demo-button" id="demoButton">7일 가상 기록 만들기</button><p class="demo-note" id="demoNote">실제 기록은 그대로 두고, 통계에만 가상 기록을 추가해요.</p></div>
-      <section class="count-chart-section" aria-labelledby="dayCountChartHeading"><div class="count-chart-head"><h2 id="dayCountChartHeading">주간 배뇨 횟수</h2><span>날짜별 기록</span></div><div class="count-chart-scroll"><div class="count-chart" id="dayCountChart"></div></div></section>
-      <section class="count-chart-section" aria-labelledby="nightCountChartHeading"><div class="count-chart-head"><h2 id="nightCountChartHeading">야간뇨 횟수</h2><span>날짜별 기록</span></div><div class="count-chart-scroll"><div class="count-chart" id="nightCountChart"></div></div></section>
-      <p class="stats-help">날짜를 누르면 그날의 상세 흐름이 펼쳐져요.</p>
+      <header class="stats-header"><div><h1 id="statsHeading">统计</h1><p class="period" id="statsPeriod"></p></div></header>
+      <div class="range-tabs" id="rangeTabs" aria-label="统计周期"><button class="active" data-range="7">最近7天</button><button data-range="30">最近30天</button></div>
+      <section class="count-chart-section" aria-labelledby="dayCountChartHeading"><div class="count-chart-head"><h2 id="dayCountChartHeading">日间排尿次数</h2><span>每日记录</span></div><div class="count-chart-scroll"><div class="count-chart" id="dayCountChart"></div></div></section>
+      <section class="count-chart-section" aria-labelledby="nightCountChartHeading"><div class="count-chart-head"><h2 id="nightCountChartHeading">夜尿次数</h2><span>每日记录</span></div><div class="count-chart-scroll"><div class="count-chart" id="nightCountChart"></div></div></section>
+      <p class="stats-help">点击日期可查看当天的详细记录。</p>
       <div class="day-cards" id="dayCards"></div>
+      <section class="data-management" aria-labelledby="dataManagementHeading">
+        <h2 id="dataManagementHeading">数据管理</h2>
+        <p>可将记录和影响因素关键词备份为文件，也可在其他设备上恢复。</p>
+        <div class="data-actions">
+          <button type="button" id="backupButton"><span aria-hidden="true">⇩</span>备份</button>
+          <button type="button" id="restoreButton"><span aria-hidden="true">⇧</span>恢复</button>
+          <button type="button" class="danger" id="clearAllButton"><span aria-hidden="true">⌫</span>删除全部记录</button>
+        </div>
+        <input type="file" id="restoreInput" accept="application/json,.json" hidden>
+        <p class="data-status" id="dataStatus" role="status" aria-live="polite"></p>
+      </section>
     </section>
-    <p class="privacy">모든 기록은 이 기기의 브라우저에만 저장돼요.</p>
+    <p class="privacy">所有记录仅保存在此设备的浏览器中。</p>
   </main>
 
   <div class="modal-backdrop" id="nightModal" role="dialog" aria-modal="true" aria-labelledby="nightModalTitle">
     <form class="modal" id="nightModalForm">
-      <h2 id="nightModalTitle">전날 야간뇨</h2>
-      <p id="nightModalHelp">전날 밤에 화장실에 간 횟수를 입력해 주세요.</p>
-      <input id="previousNightCount" type="number" min="0" max="30" step="1" inputmode="numeric" value="0" aria-label="전날 야간뇨 횟수">
-      <div class="modal-actions"><button type="button" class="modal-cancel" id="nightModalCancel">취소</button><button type="submit" class="modal-save">저장</button></div>
+      <h2 id="nightModalTitle">昨夜夜尿</h2>
+      <p id="nightModalHelp">请输入昨夜起床上厕所的次数。</p>
+      <input id="previousNightCount" type="number" min="0" max="30" step="1" inputmode="numeric" value="0" aria-label="昨夜夜尿次数">
+      <div class="modal-actions"><button type="button" class="modal-cancel" id="nightModalCancel">取消</button><button type="submit" class="modal-save">保存</button></div>
     </form>
   </div>
 
   <div class="modal-backdrop" id="editTimeModal" role="dialog" aria-modal="true" aria-labelledby="editTimeModalTitle">
     <form class="modal" id="editTimeModalForm">
-      <h2 id="editTimeModalTitle">기록 시간 수정</h2>
-      <p id="editTimeDate">날짜는 기록한 날로 고정돼요.</p>
-      <input id="editRecordTime" type="time" step="60" aria-label="기록 시각">
-      <div class="modal-actions"><button type="button" class="modal-cancel" id="editTimeModalCancel">취소</button><button type="submit" class="modal-save">저장</button></div>
+      <h2 id="editTimeModalTitle">修改记录时间</h2>
+      <p id="editTimeDate">日期固定为记录当天。</p>
+      <input id="editRecordTime" type="time" step="60" aria-label="记录时间">
+      <div class="modal-actions"><button type="button" class="modal-cancel" id="editTimeModalCancel">取消</button><button type="submit" class="modal-save">保存</button></div>
     </form>
   </div>
 
@@ -439,7 +456,7 @@
       return { id: entry.id, type: "pee", k:entry.k || entry.kind || "day", t:entry.t || entry.time };
     }
 
-    let data = load(entriesKey, []).filter((entry) => entry && entry.id).map(normalizeEntry);
+    let data = load(entriesKey, []).filter((entry) => entry && entry.id && !String(entry.id).startsWith("demo-week-")).map(normalizeEntry);
     let keywords = load(keywordsKey, []).filter((item) => typeof item === "string");
     let editingNightId = null;
     let editingTimeId = null;
@@ -447,12 +464,85 @@
     let statsRange = 7;
     let shouldRevealLatestCharts = true;
     let openStatsDay = null;
-    const demoPrefix = "demo-week-";
-    let demoEnabled = load("pee-log-demo-enabled-v1", true) === true;
+    localStorage.removeItem("pee-log-demo-enabled-v1");
 
     function save() {
       localStorage.setItem(entriesKey, JSON.stringify(data));
       localStorage.setItem(keywordsKey, JSON.stringify(keywords));
+    }
+
+    function setDataStatus(message, isError = false) {
+      $("dataStatus").textContent = message;
+      $("dataStatus").classList.toggle("error", isError);
+    }
+
+    function backupData() {
+      const payload = {
+        app: "pee-log",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        entries: data.filter((entry) => entry.type !== "last-intake"),
+        keywords
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const stamp = new Intl.DateTimeFormat("sv-SE").format(new Date());
+      link.href = url;
+      link.download = `排尿记录备份_${stamp}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setDataStatus(`已备份 ${payload.entries.length} 条记录。`);
+    }
+
+    function validDateValue(value) {
+      return typeof value === "string" && !Number.isNaN(new Date(value).getTime());
+    }
+
+    async function restoreBackup(file) {
+      try {
+        const payload = JSON.parse(await file.text());
+        if (!payload || !Array.isArray(payload.entries)) throw new Error("backup-format");
+        const allowedTypes = new Set(["pee", "factor", "night-total"]);
+        const restoredEntries = payload.entries
+          .filter((entry) => entry && entry.id && allowedTypes.has(entry.type))
+          .map(normalizeEntry)
+          .filter((entry) => {
+            if (!validDateValue(entry.t)) return false;
+            if (entry.type === "factor") return typeof entry.label === "string" && entry.label.trim();
+            if (entry.type === "night-total") return validDateValue(entry.period) && Number.isFinite(entry.count) && entry.count >= 0;
+            return entry.k === "day" || entry.k === "night";
+          });
+        const restoredKeywords = Array.isArray(payload.keywords)
+          ? [...new Set(payload.keywords.filter((item) => typeof item === "string").map((item) => item.trim()).filter(Boolean))]
+          : [];
+        if (!window.confirm(`是否用备份文件中的 ${restoredEntries.length} 条记录替换当前记录？`)) return;
+        data = restoredEntries;
+        keywords = restoredKeywords;
+        openStatsDay = null;
+        save();
+        render();
+        setDataStatus(`已恢复 ${data.length} 条记录。`);
+      } catch {
+        setDataStatus("这不是有效的排尿记录备份文件。", true);
+      } finally {
+        $("restoreInput").value = "";
+      }
+    }
+
+    function clearAllRecords() {
+      if (!data.length) {
+        setDataStatus("没有可删除的记录。");
+        return;
+      }
+      if (!window.confirm(`是否删除全部 ${data.length} 条记录？\n影响因素关键词按钮将会保留。`)) return;
+      data = [];
+      openStatsDay = null;
+      save();
+      render();
+      setDataStatus("已删除全部记录。");
     }
 
     function startOfPeriod(date) {
@@ -463,15 +553,15 @@
     }
 
     function time(value) {
-      return new Intl.DateTimeFormat("ko-KR", { hour:"2-digit", minute:"2-digit", hour12:false }).format(new Date(value));
+      return new Intl.DateTimeFormat("zh-CN", { hour:"2-digit", minute:"2-digit", hour12:false }).format(new Date(value));
     }
 
     function date(value) {
-      return new Intl.DateTimeFormat("ko-KR", { month:"long", day:"numeric", weekday:"short" }).format(new Date(value));
+      return new Intl.DateTimeFormat("zh-CN", { month:"long", day:"numeric", weekday:"short" }).format(new Date(value));
     }
 
     function dateTime(value) {
-      return new Intl.DateTimeFormat("ko-KR", { month:"long", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false }).format(new Date(value));
+      return new Intl.DateTimeFormat("zh-CN", { month:"long", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false }).format(new Date(value));
     }
 
     function inputTime(value) {
@@ -491,8 +581,8 @@
       const minutes = Math.max(0, Math.floor((to - from) / 60000));
       const hours = Math.floor(minutes / 60);
       const rest = minutes % 60;
-      if (!hours) return `${rest}분`;
-      return rest ? `${hours}시간 ${rest}분` : `${hours}시간`;
+      if (!hours) return `${rest}分钟`;
+      return rest ? `${hours}小时 ${rest}分钟` : `${hours}小时`;
     }
 
     function elapsedLive(from, to) {
@@ -500,8 +590,8 @@
       const hours = Math.floor(seconds / 3600);
       const minutes = Math.floor((seconds % 3600) / 60);
       const rest = seconds % 60;
-      if (hours) return `${hours}시간 ${minutes}분`;
-      return `${minutes}분 ${rest}초`;
+      if (hours) return `${hours}小时 ${minutes}分钟`;
+      return `${minutes}分钟 ${rest}秒`;
     }
 
     function compactMinutes(value) {
@@ -509,12 +599,12 @@
       const minutes = Math.max(0, Math.round(value));
       const hours = Math.floor(minutes / 60);
       const rest = minutes % 60;
-      if (!hours) return `${rest}분`;
-      return rest ? `${hours}시간 ${rest}분` : `${hours}시간`;
+      if (!hours) return `${rest}分钟`;
+      return rest ? `${hours}小时 ${rest}分钟` : `${hours}小时`;
     }
 
     function shortDate(value) {
-      return new Intl.DateTimeFormat("ko-KR", { month:"numeric", day:"numeric" }).format(new Date(value));
+      return new Intl.DateTimeFormat("zh-CN", { month:"numeric", day:"numeric" }).format(new Date(value));
     }
 
     function entryPeriod(entry) {
@@ -527,13 +617,13 @@
 
     function factorEmoji(label) {
       const value = label.toLocaleLowerCase();
-      if (value.includes("커피") || value.includes("아메리카노")) return "☕";
-      if (value.includes("망고")) return "🥭";
-      if (value.includes("수박")) return "🍉";
-      if (value.includes("주스") || value.includes("스무디")) return "🥤";
-      if (value.includes("아이스크림")) return "🍦";
-      if (value.includes("차")) return "🍵";
-      if (value.includes("물")) return "💧";
+      if (value.includes("咖啡") || value.includes("美式") || value.includes("커피") || value.includes("아메리카노")) return "☕";
+      if (value.includes("芒果") || value.includes("망고")) return "🥭";
+      if (value.includes("西瓜") || value.includes("수박")) return "🍉";
+      if (value.includes("果汁") || value.includes("冰沙") || value.includes("주스") || value.includes("스무디")) return "🥤";
+      if (value.includes("冰淇淋") || value.includes("아이스크림")) return "🍦";
+      if (value.includes("茶") || value.includes("차")) return "🍵";
+      if (value.includes("水") || value.includes("물")) return "💧";
       return "✦";
     }
 
@@ -552,7 +642,7 @@
 
     function resetSimpleButton() {
       $("simpleBtn").classList.remove("charging");
-      $("simpleLabel").textContent = "길게 눌러 배뇨 기록";
+      $("simpleLabel").textContent = "长按记录排尿";
     }
 
     function beginSimplePee(event) {
@@ -563,7 +653,7 @@
         try { button.setPointerCapture(event.pointerId); } catch { /* Some webviews do not support pointer capture. */ }
       }
       button.classList.add("charging");
-      $("simpleLabel").textContent = "기록 준비 중...";
+      $("simpleLabel").textContent = "正在准备记录...";
       chargeTimer = window.setTimeout(() => {
         charging = null;
         resetSimpleButton();
@@ -602,43 +692,8 @@
       render();
     }
 
-    function buildDemoWeek(now, currentPeriod) {
-      const demo = [];
-      const peeTimes = [[7,20],[10,0],[12,40],[15,10],[18,35],[22,15]];
-      const nightCounts = [1,2,1,0,2,1,1];
-      const atTime = (period, hours, minutes, variation = 0) => {
-        const value = new Date(period);
-        value.setHours(hours, minutes + variation, 0, 0);
-        return value;
-      };
-      const addIfPast = (entry, time, offset) => {
-        if (offset > 0 || time <= now) demo.push({ ...entry, t:time.toISOString() });
-      };
-
-      for (let offset = 6; offset >= 0; offset -= 1) {
-        const period = new Date(currentPeriod);
-        period.setDate(period.getDate() - offset);
-        const variation = (offset % 3 - 1) * 7;
-        peeTimes.forEach(([hours, minutes], index) => {
-          const recordedAt = atTime(period, hours, minutes, variation);
-          addIfPast({ id:`${demoPrefix}${offset}-pee-${index}`, type:"pee", k:"day" }, recordedAt, offset);
-        });
-        const coffeeAt = atTime(period, 8, 20, variation);
-        addIfPast({ id:`${demoPrefix}${offset}-coffee`, type:"factor", label:"커피" }, coffeeAt, offset);
-        const drinkLabel = offset % 2 ? "수박 주스" : "망고 스무디";
-        const drinkAt = atTime(period, offset % 2 ? 16 : 13, offset % 2 ? 10 : 20, variation);
-        addIfPast({ id:`${demoPrefix}${offset}-drink`, type:"factor", label:drinkLabel }, drinkAt, offset);
-        if (offset % 2 === 0) {
-          const iceCreamAt = atTime(period, 19, 45, variation);
-          addIfPast({ id:`${demoPrefix}${offset}-icecream`, type:"factor", label:"아이스크림" }, iceCreamAt, offset);
-        }
-        if (offset > 0) demo.push({ id:`${demoPrefix}${offset}-night`, type:"night-total", count:nightCounts[offset], period:period.toISOString(), t:atTime(period, 23, 40).toISOString() });
-      }
-      return demo;
-    }
-
     function renderStats(now, currentPeriod) {
-      const statsSource = (demoEnabled ? [...data, ...buildDemoWeek(now, currentPeriod)] : data).filter((entry) => entry.type !== "last-intake");
+      const statsSource = data.filter((entry) => entry.type !== "last-intake");
       const rangeStart = new Date(currentPeriod);
       rangeStart.setDate(rangeStart.getDate() - (statsRange - 1));
       const rangeEnd = new Date(currentPeriod);
@@ -658,7 +713,7 @@
       const groups = allGroups.filter((group) => group.entries.length);
 
       if (openStatsDay === null || (openStatsDay && !groups.some((group) => group.key === openStatsDay))) openStatsDay = groups[0]?.key || "";
-      $("statsPeriod").textContent = `${shortDate(rangeStart)} - ${shortDate(currentPeriod)} 기록`;
+      $("statsPeriod").textContent = `${shortDate(rangeStart)} - ${shortDate(currentPeriod)} 的记录`;
       $("rangeTabs").querySelectorAll("button").forEach((button) => button.classList.toggle("active", Number(button.dataset.range) === statsRange));
 
       const chartGroups = [...allGroups].reverse().map((group) => {
@@ -674,11 +729,11 @@
         chart.innerHTML = chartGroups.map((group) => {
           const count = group[field];
           const barHeight = count / chartMax * 98;
-          return `<div class="count-column" style="--bar-height:${barHeight}px"><div class="count-bar-area"><strong>${count}</strong><div class="count-bar-track" aria-label="${date(group.start)} ${label} ${count}회"><i class="${barClass}"></i></div></div><span>${shortDate(group.start)}</span></div>`;
+          return `<div class="count-column" style="--bar-height:${barHeight}px"><div class="count-bar-area"><strong>${count}</strong><div class="count-bar-track" aria-label="${date(group.start)} ${label} ${count}次"><i class="${barClass}"></i></div></div><span>${shortDate(group.start)}</span></div>`;
         }).join("");
       };
-      renderCountChart("dayCountChart", "day", "count-bar-day", "주간 배뇨");
-      renderCountChart("nightCountChart", "night", "count-bar-night", "야간뇨");
+      renderCountChart("dayCountChart", "day", "count-bar-day", "日间排尿");
+      renderCountChart("nightCountChart", "night", "count-bar-night", "夜尿");
       if (shouldRevealLatestCharts) {
         document.querySelectorAll(".count-chart-scroll").forEach((scroller) => {
           scroller.scrollLeft = scroller.scrollWidth;
@@ -706,28 +761,25 @@
         let dayNumber = 0;
         let nightNumber = 0;
         const timeline = events.map((entry, index) => {
-          if (entry.type === "night-total") return `<div class="timeline-item night-entry"><span class="timeline-time count-only">×${entry.count}</span><i class="timeline-dot"></i><div class="timeline-copy"><b>야간뇨 횟수 기록</b><span>정확한 시각 없이 횟수만 기록했어요</span></div></div>`;
+          if (entry.type === "night-total") return `<div class="timeline-item night-entry"><span class="timeline-time count-only">×${entry.count}</span><i class="timeline-dot"></i><div class="timeline-copy"><b>夜尿次数记录</b><span>仅记录次数，未记录具体时间</span></div></div>`;
           if (entry.type === "pee") {
             const isNight = entry.k === "night";
             if (isNight) nightNumber += 1; else dayNumber += 1;
-            const title = isNight ? `${nightNumber}번째 야간뇨` : `${dayNumber}번째 배뇨`;
-            return `<div class="timeline-item${isNight ? " night-entry" : ""}"><span class="timeline-time">${time(entry.t)}</span><i class="timeline-dot"></i><div class="timeline-copy"><b>${title}</b><span>배뇨 기록</span></div></div>`;
+            const title = isNight ? `第${nightNumber}次夜尿` : `第${dayNumber}次排尿`;
+            return `<div class="timeline-item${isNight ? " night-entry" : ""}"><span class="timeline-time">${time(entry.t)}</span><i class="timeline-dot"></i><div class="timeline-copy"><b>${title}</b><span>排尿记录</span></div></div>`;
           }
           if (entry.type === "factor") {
             const nextPee = events.slice(index + 1).find((item) => item.type === "pee" && item.k !== "night");
             const gap = nextPee ? (new Date(nextPee.t) - new Date(entry.t)) / 60000 : NaN;
-            const detail = Number.isFinite(gap) && gap <= 360 ? `다음 배뇨까지 ${compactMinutes(gap)}` : "이후 연결된 배뇨 없음";
+            const detail = Number.isFinite(gap) && gap <= 360 ? `距下次排尿 ${compactMinutes(gap)}` : "之后没有排尿记录";
             return `<div class="timeline-item factor"><span class="timeline-time">${time(entry.t)}</span><i class="timeline-dot"></i><div class="timeline-copy"><b>${escapeHtml(entry.label)}</b><span>${detail}</span></div></div>`;
           }
           return "";
         }).join("");
         const factorTags = factorLabels.map(([label, count]) => `<span>${escapeHtml(label)}${count > 1 ? ` x ${count}` : ""}</span>`).join("");
-        return `<article class="day-card${isOpen ? " open" : ""}"><button class="day-summary" data-day-toggle="${group.key}" aria-expanded="${isOpen}"><div class="day-summary-top"><strong>${date(group.start)}</strong><i aria-hidden="true">⌄</i></div><div class="day-counts"><span>배뇨 ${dayPees.length}회</span><span>야간뇨 ${nightCount}회</span></div><div class="day-metrics"><div class="day-metric"><span>주간 배뇨 간격 평균</span><b>${compactMinutes(dayGap)}</b></div></div><div class="day-meta"><div class="day-meta-row"><span class="day-meta-label">영향 요인</span><div class="day-tags">${factorTags || "<span>없음</span>"}</div></div></div></button><div class="day-detail"><h3 class="day-detail-title">하루 상세 흐름</h3>${timeline || '<p class="stat-empty">상세 기록이 없어요.</p>'}</div></article>`;
-      }).join("") : '<p class="stat-empty">선택한 기간에 기록이 없어요.</p>';
+        return `<article class="day-card${isOpen ? " open" : ""}"><button class="day-summary" data-day-toggle="${group.key}" aria-expanded="${isOpen}"><div class="day-summary-top"><strong>${date(group.start)}</strong><i aria-hidden="true">⌄</i></div><div class="day-counts"><span>排尿 ${dayPees.length}次</span><span>夜尿 ${nightCount}次</span></div><div class="day-metrics"><div class="day-metric"><span>平均日间排尿间隔</span><b>${compactMinutes(dayGap)}</b></div></div><div class="day-meta"><div class="day-meta-row"><span class="day-meta-label">影响因素</span><div class="day-tags">${factorTags || "<span>无</span>"}</div></div></div></button><div class="day-detail"><h3 class="day-detail-title">当天详细记录</h3>${timeline || '<p class="stat-empty">没有详细记录。</p>'}</div></article>`;
+      }).join("") : '<p class="stat-empty">所选时间段内没有记录。</p>';
 
-      $("demoButton").textContent = demoEnabled ? "가상 기록 숨기기" : "7일 가상 기록 만들기";
-      $("demoButton").classList.toggle("active", demoEnabled);
-      $("demoNote").textContent = demoEnabled ? "가상 기록이 통계에만 함께 표시되고 있어요. 실제 기록에는 들어가지 않아요." : "실제 기록은 그대로 두고, 통계 확인용 기록만 추가해요.";
     }
 
     function render() {
@@ -748,13 +800,13 @@
       });
       const totalCount = today.filter((entry) => entry.type === "pee").length;
 
-      $("period").textContent = `기록 기준 ${date(period)} 오전 6:00 - 다음 날 오전 6:00`;
-      $("totalCount").textContent = `${totalCount}회`;
+      $("period").textContent = `记录周期 ${date(period)} 06:00 - 次日 06:00`;
+      $("totalCount").textContent = `${totalCount}次`;
       $("last").innerHTML = pees.length
-        ? `<span class="last-label">마지막 배뇨 후</span><span class="status-icon" aria-hidden="true">◷</span><strong>${elapsedLive(new Date(pees[0].t), now)}</strong><em>${dateTime(pees[0].t)}<br>마지막 배뇨 기록</em>`
-        : `<span class="last-label">마지막 배뇨 후</span><span class="status-icon" aria-hidden="true">◷</span><strong>--</strong><em>아직 배뇨 기록이 없어요</em>`;
+        ? `<span class="last-label">距上次排尿</span><span class="status-icon" aria-hidden="true">◷</span><strong>${elapsedLive(new Date(pees[0].t), now)}</strong><em>${dateTime(pees[0].t)}<br>最后一次排尿记录</em>`
+        : `<span class="last-label">距上次排尿</span><span class="status-icon" aria-hidden="true">◷</span><strong>--</strong><em>还没有排尿记录</em>`;
 
-      $("keywordList").innerHTML = keywords.map((keyword) => `<div class="keyword-chip"><button class="keyword-log" data-label="${escapeHtml(keyword)}"><span class="keyword-emoji" aria-hidden="true">${factorEmoji(keyword)}</span>${escapeHtml(keyword)}</button><button class="keyword-remove" data-remove="${escapeHtml(keyword)}" aria-label="${escapeHtml(keyword)} 삭제">×</button></div>`).join("");
+      $("keywordList").innerHTML = keywords.map((keyword) => `<div class="keyword-chip"><button class="keyword-log" data-label="${escapeHtml(keyword)}"><span class="keyword-emoji" aria-hidden="true">${factorEmoji(keyword)}</span>${escapeHtml(keyword)}</button><button class="keyword-remove" data-remove="${escapeHtml(keyword)}" aria-label="删除${escapeHtml(keyword)}">×</button></div>`).join("");
       $("keywordEmpty").style.display = keywords.length ? "none" : "block";
 
       renderStats(now, period);
@@ -762,19 +814,19 @@
       const visibleToday = today.filter((entry) => entry.type === "pee" || entry.type === "factor");
       $("history").innerHTML = visibleToday.map((entry) => {
         if (entry.type === "factor") {
-          const label = escapeHtml(entry.label || "영향 요인");
+          const label = escapeHtml(entry.label || "影响因素");
           const emoji = factorEmoji(entry.label || "");
-          return `<li class="factor-row"><div class="sequence-badge">${emoji}</div><div class="entry-date">${shortDate(entry.t)}</div><div class="entry-time">${time(entry.t)}</div><div class="entry-gap">${label}</div><button class="edit" data-edit="${entry.id}" aria-label="${label} 기록 시간 수정">✎</button><button class="delete" data-delete="${entry.id}" aria-label="${label} 기록 삭제">⌫</button></li>`;
+          return `<li class="factor-row"><div class="sequence-badge">${emoji}</div><div class="entry-date">${shortDate(entry.t)}</div><div class="entry-time">${time(entry.t)}</div><div class="entry-gap">${label}</div><button class="edit" data-edit="${entry.id}" aria-label="修改${label}的记录时间">✎</button><button class="delete" data-delete="${entry.id}" aria-label="删除${label}记录">⌫</button></li>`;
         }
         const peeIndex = pees.findIndex((pee) => pee.id === entry.id);
         const previousPee = entry.type === "pee" ? pees[peeIndex + 1] : null;
-        const note = previousPee ? `이전 배뇨 후 ${elapsed(new Date(previousPee.t), new Date(entry.t))}` : "첫 배뇨 기록";
+        const note = previousPee ? `距上次排尿 ${elapsed(new Date(previousPee.t), new Date(entry.t))}` : "首次排尿记录";
         const sequence = peeOrder.get(entry.id);
-        return `<li><div class="sequence-badge">${sequence}</div><div class="entry-date">${shortDate(entry.t)}</div><div class="entry-time">${time(entry.t)}</div><div class="entry-gap">${note}</div><button class="edit" data-edit="${entry.id}" aria-label="${sequence}번째 기록 시간 수정">✎</button><button class="delete" data-delete="${entry.id}" aria-label="${sequence}번째 기록 삭제">⌫</button></li>`;
+        return `<li><div class="sequence-badge">${sequence}</div><div class="entry-date">${shortDate(entry.t)}</div><div class="entry-time">${time(entry.t)}</div><div class="entry-gap">${note}</div><button class="edit" data-edit="${entry.id}" aria-label="修改第${sequence}次记录时间">✎</button><button class="delete" data-delete="${entry.id}" aria-label="删除第${sequence}次记录">⌫</button></li>`;
       }).join("");
       $("historyEmpty").style.display = visibleToday.length ? "none" : "block";
-      $("historyEmpty").textContent = "오늘 기록이 여기에 쌓여요.";
-      $("recordCount").textContent = `${visibleToday.length}개 기록`;
+      $("historyEmpty").textContent = "今日记录会显示在这里。";
+      $("recordCount").textContent = `${visibleToday.length}条记录`;
     }
 
     $("simpleBtn").addEventListener("pointerdown", (event) => { event.preventDefault(); beginSimplePee(event); });
@@ -809,7 +861,7 @@
       const targetPeriod = previousPeriodStart(new Date()).toISOString();
       const existing = data.find((entry) => entry.type === "night-total" && entry.period === targetPeriod);
       editingNightId = existing ? existing.id : null;
-      $("nightModalTitle").textContent = existing ? "전날 야간뇨 수정" : "전날 야간뇨";
+      $("nightModalTitle").textContent = existing ? "修改昨夜夜尿" : "昨夜夜尿";
       $("previousNightCount").value = existing ? existing.count : 0;
       $("nightModal").classList.add("show");
       $("previousNightCount").focus();
@@ -832,7 +884,7 @@
       if (!entry) return;
       editingTimeId = id;
       editingTimeDate = new Date(entry.t);
-      $("editTimeDate").textContent = `${date(editingTimeDate)} 기록의 시간만 조정할 수 있어요.`;
+      $("editTimeDate").textContent = `只能调整${date(editingTimeDate)}记录的时间。`;
       $("editRecordTime").value = inputTime(editingTimeDate);
       $("editTimeModal").classList.add("show");
       $("editRecordTime").focus();
@@ -874,13 +926,13 @@
       shouldRevealLatestCharts = true;
       render();
     });
-    $("demoButton").addEventListener("click", () => {
-      demoEnabled = !demoEnabled;
-      localStorage.setItem("pee-log-demo-enabled-v1", JSON.stringify(demoEnabled));
-      if (demoEnabled) statsRange = 7;
-      render();
+    $("backupButton").addEventListener("click", backupData);
+    $("restoreButton").addEventListener("click", () => $("restoreInput").click());
+    $("restoreInput").addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (file) restoreBackup(file);
     });
-
+    $("clearAllButton").addEventListener("click", clearAllRecords);
     render();
     setInterval(render, 1000);
   </script>
