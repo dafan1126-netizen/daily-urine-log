@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfbff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>今日排尿记录</title>
   <style>
     :root { --ink:#1d2d2c; --muted:#6d7b78; --paper:#fbfcfa; --line:#dde5e1; --sun:#dc8b42; --moon:#626faf; --mint:#e6f2ec; --mint-ink:#246b56; --brand:#19574d; --soft:#f1f5f2; }
@@ -357,6 +360,9 @@
     .data-actions .danger { grid-column:1 / -1; border-color:#ffd7df; background:#fff3f6; color:#e23e63; }
     .data-status { min-height:17px; margin-top:9px !important; color:var(--brand) !important; font-weight:700; }
     .data-status.error { color:#e23e63 !important; }
+    html,body { min-height:100%; background:#fbfbff; }
+    main { min-height:100dvh; }
+    @media (max-width:600px) { main { margin:0; box-shadow:none; } }
   </style>
 </head>
 <body>
@@ -454,6 +460,14 @@
       if (entry.type === "night-total") return { id: entry.id, type: "night-total", count: Number(entry.count) || 0, period: entry.period, t: entry.t || entry.time };
       if (entry.type === "last-intake") return { id: entry.id, type: "last-intake", t: entry.t || entry.time };
       return { id: entry.id, type: "pee", k:entry.k || entry.kind || "day", t:entry.t || entry.time };
+    }
+
+    const resetKey = "pee-log-reset-2026-08-03-v1";
+    if (!localStorage.getItem(resetKey)) {
+      localStorage.removeItem(entriesKey);
+      localStorage.removeItem(keywordsKey);
+      localStorage.removeItem("pee-log-demo-enabled-v1");
+      localStorage.setItem(resetKey, "done");
     }
 
     let data = load(entriesKey, []).filter((entry) => entry && entry.id && !String(entry.id).startsWith("demo-week-")).map(normalizeEntry);
